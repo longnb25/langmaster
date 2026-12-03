@@ -1,0 +1,35 @@
+/* Kỹ năng viết (IELTS Writing) – câu hỏi cho đề ôn tổng hợp */
+(function () {
+  if (!LM.bank) return;
+  LM.bank.seeds('wq', [
+    ['Many people believe that technology makes life easier; ___, others argue that it creates new problems.', 'however', 'therefore|moreover|for instance', '“however” nối hai ý đối lập (sau dấu chấm phẩy).', 'Từ nối đối lập'],
+    ['Air pollution is a serious issue. ___, governments should invest in public transport.', 'Therefore', 'However|Although|Despite', '“Therefore” nêu kết quả/giải pháp từ ý trước.', 'Từ nối kết quả'],
+    ['___ the high cost of living, many people still move to big cities.', 'Despite', 'Although|Because|However', '“Despite + danh từ/cụm danh từ”. “Although” cần một mệnh đề.', 'Despite / Although'],
+    ['___ it was raining heavily, the match went ahead.', 'Although', 'Despite|Because of|However', '“Although + mệnh đề”.', 'Despite / Although'],
+    ['Young people spend too much time online. ___, they often neglect face-to-face communication.', 'As a result', 'In contrast|For example,|On the other hand', 'Kết quả của việc dành quá nhiều thời gian online.', 'Từ nối kết quả'],
+    ['Some jobs are well paid. ___, others offer little money but great satisfaction.', 'On the other hand', 'As a result|In addition|For this reason', 'Đối chiếu hai loại công việc.', 'Từ nối đối chiếu'],
+    ['In my opinion, governments should ban smoking in public places, ___ it harms non-smokers.', 'because', 'although|despite|however', '“because + mệnh đề” nêu lý do.', 'Nêu lý do'],
+    ['There are several reasons ___ this trend.', 'for', 'of|with|in', '“reason for”.', 'Collocation'],
+    ['The graph shows a significant ___ in sales between 2010 and 2020.', 'increase', 'increasing|increased|increasingly', 'Sau “a significant” cần danh từ.', 'Từ loại'],
+    ['The number of tourists ___ sharply in 2015.', 'rose', 'raised|arose|risen', 'rise là nội động từ (rose); raise cần tân ngữ.', 'rise / raise'],
+    ['Governments should ___ more money in education.', 'invest', 'spend on|pay|lend', '“invest in”.', 'Collocation'],
+    ['It is widely believed ___ the internet has changed the way we communicate.', 'that', 'what|which|whether', '“It is believed that + mệnh đề”.', 'Cấu trúc'],
+    ['A large number of students ___ to study abroad.', 'choose', 'chooses|choosing|to choose', '“a large number of + danh từ số nhiều” chia động từ số nhiều.', 'Hòa hợp chủ vị'],
+    ['The amount of rubbish ___ increased dramatically.', 'has', 'have|are|were', '“amount of” + danh từ không đếm được → động từ số ít.', 'Hòa hợp chủ vị'],
+    ['To conclude, I strongly believe ___ the benefits outweigh the drawbacks.', 'that', 'what|those|how', 'Mở đầu đoạn kết bằng “To conclude, I believe that...”.', 'Đoạn kết'],
+    ['This essay will ___ both views before giving my own opinion.', 'discuss', 'discussing|discussion|discussed', 'Sau “will” dùng động từ nguyên mẫu.', 'Mở bài'],
+    ['The pie chart ___ the proportion of energy produced from different sources.', 'illustrates', 'illustrating|is illustrate|illustrate', 'Chủ ngữ số ít → illustrates.', 'Task 1'],
+    ['Overall, the figures ___ that car ownership rose steadily.', 'indicate', 'indicates|indicating|indication', 'Chủ ngữ số nhiều “the figures”.', 'Task 1'],
+    ['The proportion of women in the workforce was ___ higher than that of men in 2000.', 'slightly', 'slight|slighting|slightness', 'Cần trạng từ bổ nghĩa cho “higher”.', 'Từ loại'],
+    ['Sales remained ___ at 20 million throughout the period.', 'stable', 'stably|stability|stabilise', 'Sau “remained” dùng tính từ.', 'Từ loại'],
+    ['Many experts ___ that public transport should be free.', 'argue', 'say to|tell|speak', '“argue that ...” dùng trong văn học thuật.', 'Động từ học thuật'],
+    ['Another ___ factor is the lack of government funding.', 'significant', 'significantly|significance|signify', 'Cần tính từ trước danh từ “factor”.', 'Từ loại'],
+    ['The main ___ of this approach is that it saves time.', 'advantage', 'advantages are|advantageous|advantaged', '“the main advantage of ... is that...”.', 'Cấu trúc'],
+    ['Students are ___ to cheat when the exam is too difficult.', 'likely', 'liking|likelihood|alike', '“be likely to + V”.', 'be likely to'],
+    ['If governments ___ stricter laws, crime would decrease.', 'introduced', 'introduce|will introduce|had introduce', 'Câu điều kiện loại 2: If + quá khứ đơn, would + V.', 'Điều kiện'],
+    ['Children who spend hours on social media ___ find it hard to concentrate.', 'often', 'oftenly|usual|ever', 'Trạng từ chỉ tần suất.', 'Trạng từ'],
+    ['Nowadays, more and more people ___ online.', 'shop', 'shops|shopping|shopped yet', '“more and more people” → động từ số nhiều.', 'Hòa hợp chủ vị'],
+    ['It is ___ that education plays a vital role in society.', 'undeniable', 'undenied|denial|undenying', '“It is undeniable that...” – cách mở ý học thuật.', 'Collocation'],
+    ['One possible ___ to this problem is to raise taxes on fuel.', 'solution', 'solve|solving|solved', '“a solution to a problem”.', 'Collocation'],
+  ], { coll: 'wqs', jp: false });
+})();

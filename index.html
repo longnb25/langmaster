@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangMaster – Học IELTS & JLPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+  .wrap{max-width:1000px;margin:0 auto;padding:52px 20px}
+  .big{display:block;color:#fff;padding:30px;border-radius:3px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.4)}
+  .big::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(120deg,#000,transparent 75%);mask-image:linear-gradient(120deg,#000,transparent 75%)}
+  .big>*{position:relative}
+  .big:hover{transform:translateY(-5px);color:#fff}
+  .big h2{font-size:1.65rem;margin:6px 0}
+  .big .em{font-size:3rem}
+  .a1{background:linear-gradient(130deg,#067a4c,#14a46f 55%,#58cb92);box-shadow:0 20px 42px rgba(8,120,75,.28)}
+  .a2{background:linear-gradient(130deg,#067a69,#12a98a 55%,#58d0b0);box-shadow:0 20px 42px rgba(7,125,105,.28)}
+  .a2::after{content:'';position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,143,176,.55),transparent 68%)}
+  .pill{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:2px 12px;margin:3px 4px 0 0;font-size:.82rem;font-family:var(--mono)}
+  .mini{display:flex;gap:18px;margin-top:16px;font-size:.92rem}
+  .mini b{font-size:1.3rem;display:block;font-family:var(--mono)}
+  .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">// LANGMASTER · VERDANT TECH</div><h1 style="font-size:2.4rem;margin-bottom:6px">LangMaster 🌿</h1>
+  <p class="muted">Hai web học ngôn ngữ cá nhân – lộ trình 52 tuần, bài học tự nâng cấp theo kết quả, dữ liệu lưu ngay trên máy bạn.</p>
+  <div class="grid g2 mt2">
+    <a class="big a1" href="english/index.html">
+      <div class="em">🎓</div><h2>IELTS Master</h2><p>Mục tiêu Band 7.0+ · Nghe · Nói · Đọc · Viết · Ngữ pháp (điều kiện, câu ước…)</p>
+      <div><span class="pill">22 bài ngữ pháp · ~5.300 câu khác nhau · 10 đề/bài</span><span class="pill">21 bộ từ · 682 thẻ · 10 đề/bộ</span><span class="pill">8 bài nghe</span><span class="pill">6 bài đọc</span><span class="pill">13 đề viết</span><span class="pill">12 đề nói</span></div>
+      <div class="mini" id="e"></div>
+    </a>
+    <a class="big a2" href="japanese/index.html">
+      <div class="em jp-text">日</div><h2>日本語マスター</h2><p>Mục tiêu JLPT N2 · Kana → N5 → N4 → N3 → N2</p>
+      <div><span class="pill">20 bài ngữ pháp · ~5.000 câu khác nhau · 10 đề/bài</span><span class="pill">22 bộ từ/kanji · 888 thẻ · 10 đề/bộ</span><span class="pill">6 bài nghe</span><span class="pill">5 bài đọc</span><span class="pill">6 đề viết</span></div>
+      <div class="mini" id="j"></div>
+    </a>
+  </div>
+  <div class="card mt2"><h3>💡 Cách dùng</h3>
+    <ol><li>Chạy <code>start.bat</code> (mở server local, tiến độ tự ghi vào thư mục <code>userdata</code>) rồi vào <b>http://localhost:5500</b>. Mở thẳng file cũng được nhưng chỉ lưu trong trình duyệt.</li>
+    <li>Dùng <b>Chrome hoặc Edge</b> để nghe giọng đọc và luyện nói (nhận diện giọng nói).</li>
+    <li>Vào mỗi web, làm <b>Test xếp lớp</b> trước để hệ thống đặt đúng cấp độ bắt đầu cho bạn.</li></ol></div>
+</div>
+<script>
+(function(){
+  function sum(id){try{const s=JSON.parse(localStorage.getItem('lm.'+id+'.v1')||'null');if(!s)return '<span>Chưa bắt đầu</span>';
+    const d=s.daily||{};let n=0;let t=new Date();const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+    let k=f(t);if(!(d[k]&&(d[k].n>0||d[k].sec>=120))){t.setDate(t.getDate()-1)}
+    for(;;){k=f(t);if(d[k]&&(d[k].n>0||d[k].sec>=120)){n++;t.setDate(t.getDate()-1)}else break}
+    return '<div><b>🔥 '+n+'</b>ngày liên tiếp</div><div><b>'+(s.attempts||[]).length+'</b>bài đã làm</div>'}catch(e){return ''}}
+  document.getElementById('e').innerHTML=sum('eng');document.getElementById('j').innerHTML=sum('jp');
+})();
+</script>
+<script src="shared/leaves.js"></script>
+</body>
+</html>
