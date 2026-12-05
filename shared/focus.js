@@ -33,7 +33,7 @@
 <label class="fz-cus">Tự chỉnh: <input id="fz-in" type="number" min="1" max="240" step="1"> phút</label>
 <div class="fz-row"><button type="button" class="go" data-fz="go">▶ Bắt đầu</button><button type="button" data-fz="reset">↺ Đặt lại</button></div>
 <div class="fz-note" id="fz-note">Hết giờ: rung (điện thoại) + chuông + nhấp nháy</div>`;
-  document.body.appendChild(fab); document.body.appendChild(pop);
+  const mount = () => { const host = document.body || document.documentElement; if (!fab.isConnected) host.appendChild(fab); if (!pop.isConnected) host.appendChild(pop); }; mount(); // app dựng lại <body> khi khởi động → gắn lại nếu bị xoá
   const $ = (q) => pop.querySelector(q); const inp = $('#fz-in');
   const fmt = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0'); };
   const remain = () => (st.run ? st.end - Date.now() : st.left || st.min * 60000);
@@ -79,6 +79,6 @@
   inp.addEventListener('keydown', (e) => e.stopPropagation());
   fab.addEventListener('click', () => { if (ringing) { stopRing(); } st.open = !st.open || ringing; save(); render(); });
   // tick: cập nhật 4 lần/giây chỉ khi đang chạy
-  setInterval(() => { if (st.run) { if (st.end - Date.now() <= 0) ring(); else render(); } }, 250);
+  setInterval(() => { if (!fab.isConnected || !pop.isConnected) { mount(); render(); } if (st.run) { if (st.end - Date.now() <= 0) ring(); else render(); } }, 250);
   if (st.run && st.end - Date.now() <= 0) ring(); else render();
 })();
