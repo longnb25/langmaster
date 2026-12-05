@@ -55,7 +55,8 @@
   B.plan = (pool, key, n = 10, size = 20) => {
     const s = S(); s.examPlan = s.examPlan || {}; s.qSeen = s.qSeen || {};
     const P = B.prep(pool); const pk = key + '@' + ver(key) + '#' + P.length + '.2';
-    if (s.examPlan[pk] && s.examPlan[pk].ex) return s.examPlan[pk];
+    const cached = s.examPlan[pk];
+    if (cached && cached.ex) { const have = new Set(P.map(qHash)); if (cached.ex.every((e) => e.every((h) => have.has(h)))) return cached; } // nội dung câu hỏi đổi → dựng lại đề
     const eff = Math.min(size, Math.floor(P.length / n)); const total = eff * n; const res = { ex: [], size: eff, pool: P.length };
     LM.withSeed(pk, () => {
       const items = P.map((q) => ({ q, h: qHash(q), kind: kindOf(q), src: q.src || null, sig: q.gen && !q.src ? q.type + '|' + normWhy(q) : null, seen: s.qSeen[qHash(q)] || 0, cue: lenCue(q), r: Math.random() }));
@@ -124,7 +125,7 @@
     const r = LM.rng(src); const out = []; const tag = (q, extra) => Object.assign(q, { src, gen: 1, seed: 1 }, extra);
     const Q = LM.Q;
     out.push(tag(Q.mcq(disp, [ans].concat(wrongs), 0, why)));
-    if (hint) out.push(tag(Q.fill((jp ? '（　）に入る言葉を入力：<div class="callout jp-text">' + disp + '</div>' : 'Điền dạng đúng vào chỗ trống: <i>' + disp + '</i>') + (hint ? ' <b>(' + hint + ')</b>' : ''), alts, why)));
+    if (hint) { const hs = String(hint); const leak = alts.some((a) => a && (hs.includes(a) || (a.length > 1 && a.includes(hs)))); out.push(tag(Q.fill((jp ? '（　）に入る言葉を入力：<div class="callout jp-text">' + disp + '</div>' : 'Điền dạng đúng vào chỗ trống: <i>' + disp + '</i>') + (leak ? '' : ' <b>(' + hs + ')</b>'), alts, why))); }
     const fullAns = full(ans); const sentOpts = [fullAns].concat(wrongs.map(full));
     out.push(tag(Q.mcq(jp ? '<b>文法的に正しく、意味も自然な</b>文を選んでください。' : 'Chọn câu <b>đúng ngữ pháp và hợp nghĩa</b>:', sentOpts, 0, (why ? why + '<br>' : '') + '✔ ' + esc(fullAns)), { kind: 'sent' }));
     if (vi) out.push(tag(Q.tr(vi, sentOpts, 0, why), { kind: 'tr' }));
