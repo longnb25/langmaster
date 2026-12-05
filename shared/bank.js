@@ -125,7 +125,7 @@
     const r = LM.rng(src); const out = []; const tag = (q, extra) => Object.assign(q, { src, gen: 1, seed: 1 }, extra);
     const Q = LM.Q;
     out.push(tag(Q.mcq(disp, [ans].concat(wrongs), 0, why)));
-    if (hint) { const hs = String(hint); const leak = alts.some((a) => a && (hs.includes(a) || (a.length > 1 && a.includes(hs)))); out.push(tag(Q.fill((jp ? '（　）に入る言葉を入力：<div class="callout jp-text">' + disp + '</div>' : 'Điền dạng đúng vào chỗ trống: <i>' + disp + '</i>') + (leak ? '' : ' <b>(' + hs + ')</b>'), alts, why))); }
+    if (hint) { const hs = String(hint); const leak = alts.some((a) => a && hs.includes(a)); out.push(tag(Q.fill((jp ? '（　）に入る言葉を入力：<div class="callout jp-text">' + disp + '</div>' : 'Điền dạng đúng vào chỗ trống: <i>' + disp + '</i>') + (leak ? '' : ' <b>(' + hs + ')</b>'), alts, why))); }
     const fullAns = full(ans); const sentOpts = [fullAns].concat(wrongs.map(full));
     out.push(tag(Q.mcq(jp ? '<b>文法的に正しく、意味も自然な</b>文を選んでください。' : 'Chọn câu <b>đúng ngữ pháp và hợp nghĩa</b>:', sentOpts, 0, (why ? why + '<br>' : '') + '✔ ' + esc(fullAns)), { kind: 'sent' }));
     if (vi) out.push(tag(Q.tr(vi, sentOpts, 0, why), { kind: 'tr' }));
