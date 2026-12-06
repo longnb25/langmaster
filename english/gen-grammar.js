@@ -203,11 +203,11 @@
   LM.withSeed('g22', () => {
     TS.forEach(([s, pr, sg], i) => {
       const a = ACT[(i * 3) % ACT.length], b = ACT[(i * 3 + 5) % ACT.length]; const aux = sg ? "doesn't" : "don't"; const aux2 = sg ? 'does' : 'do';
-      g22.push(fl(`${cap(s)} ${sg ? f3(a[0]) : a[0]} ${a[1]}, ___ ${pr}?`, [`${aux} ${pr}`, `${aux.replace("n't", ' not')} ${pr}`], 'Khẳng định → đuôi phủ định.'));
-      g22.push(fl(`${cap(s)} ${aux} ${b[0]} ${b[1]}, ___ ${pr}?`, [`${aux2} ${pr}`], 'Phủ định → đuôi khẳng định.'));
-      g22.push(fl(`${cap(s)} ${fp(a[0])} ${a[1]} yesterday, ___ ${pr}?`, [`didn't ${pr}`, `did not ${pr}`], 'Quá khứ khẳng định → didn\'t.'));
+      g22.push(fl(`${cap(s)} ${sg ? f3(a[0]) : a[0]} ${a[1]}, ___ ${pr}?`, [`${aux}`, `${aux.replace("n't", ' not')}`, `${aux} ${pr}`, `${aux.replace("n't", ' not')} ${pr}`], 'Khẳng định → đuôi phủ định.'));
+      g22.push(fl(`${cap(s)} ${aux} ${b[0]} ${b[1]}, ___ ${pr}?`, [`${aux2}`, `${aux2} ${pr}`], 'Phủ định → đuôi khẳng định.'));
+      g22.push(fl(`${cap(s)} ${fp(a[0])} ${a[1]} yesterday, ___ ${pr}?`, [`didn't`, `did not`, `didn't ${pr}`, `did not ${pr}`], 'Quá khứ khẳng định → didn\'t.'));
       const be = s === 'you' ? 'are' : sg ? 'is' : 'are'; const ad = ADJL[i % ADJL.length];
-      g22.push(fl(`${cap(s)} ${be} ${ad}, ___ ${pr}?`, [`${be}n't ${pr}`, `${be} not ${pr}`], 'to be khẳng định → đuôi be phủ định.'));
+      g22.push(fl(`${cap(s)} ${be} ${ad}, ___ ${pr}?`, [`${be}n't`, `${be} not`, `${be}n't ${pr}`, `${be} not ${pr}`], 'to be khẳng định → đuôi be phủ định.'));
       g22.push(mc(`${cap(s)} can ${a[0]} ${a[1]}, ___?`, `can't ${pr}`, [`can ${pr}`, `${aux} ${pr}`, `isn't ${pr}`], 'can khẳng định → can\'t.'));
       g22.push(mc(`${cap(s)} ${be}n't ${ad}, ___?`, `${be} ${pr}`, [`${be}n't ${pr}`, `${aux2} ${pr}`, `won't ${pr}`], 'Phủ định → đuôi khẳng định.'));
     });
