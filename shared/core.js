@@ -37,7 +37,7 @@
   LM.checkAnswer = (item, val) => {
     if (item.type === 'mcq') return Number(val) === item.a;
     if (item.type === 'fill') return val != null && item.a.some((x) => normAns(x) === normAns(val));
-    if (item.type === 'ord') return normAns(val) === normAns(item.a) || (item.alts || []).some((x) => normAns(x) === normAns(val)) || (LM.bank && LM.bank.swapAlt && ((al) => al && normAns(al) === normAns(val))(LM.bank.swapAlt(String(item.a).replace(/[.!?]+$/, ''))));
+    if (item.type === 'ord') return normAns(val) === normAns(item.a) || (LM.bank && LM.bank.andAlts ? [item.a].concat(item.alts || []).some((s) => LM.bank.andAlts(s).some((x) => normAns(x) === normAns(val))) : false) || (item.alts || []).some((x) => normAns(x) === normAns(val)) || (LM.bank && LM.bank.swapAlt && ((al) => al && normAns(al) === normAns(val))(LM.bank.swapAlt(String(item.a).replace(/[.!?]+$/, ''))));
     return false;
   };
   LM.answerText = (item) => (item.type === 'mcq' ? item.opts[item.a] : item.type === 'fill' ? item.a[0] : item.a);

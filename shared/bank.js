@@ -116,6 +116,8 @@
   const SUB = /^(if|when|unless|as soon as|although|because|since|while|before|after|once)\b/i;
   const swapAlt = (s) => { const m = s.match(/^([^,]+), (.+)$/); if (!m || /,/.test(m[2]) || !SUB.test(m[1])) return null; return m[2].charAt(0).toUpperCase() + m[2].slice(1) + ' ' + m[1].charAt(0).toLowerCase() + m[1].slice(1); };
   B.swapAlt = swapAlt;
+  // "love and attention" ⇄ "attention and love": đảo 2 từ đơn quanh and/or cũng đúng
+  B.andAlts = (s) => { const t = String(s).replace(/[.!?]+$/, '').split(/\s+/); const out = []; for (let i = 1; i < t.length - 1; i++) if (/^(and|or)$/i.test(t[i]) && !/[,.;]$/.test(t[i - 1])) { const u = t.slice(); const a = u[i - 1].replace(/[,.;!?]+$/, ''), pa = u[i + 1].match(/[,.;!?]+$/), b = u[i + 1].replace(/[,.;!?]+$/, ''); u[i - 1] = b; u[i + 1] = a + (pa ? pa[0] : ''); if (i - 1 === 0) { u[0] = u[0].charAt(0).toUpperCase() + u[0].slice(1); u[i + 1] = u[i + 1].charAt(0).toLowerCase() + u[i + 1].slice(1); } out.push(u.join(' ')); } return out; };
   const chunkWords = (txt, r) => { const w = txt.split(/\s+/).filter(Boolean); const out = []; let i = 0; while (i < w.length) { const k = 2 + Math.floor(r() * 2); out.push(w.slice(i, i + k).join(' ')); i += k; } if (out.length > 1 && out[out.length - 1].split(' ').length === 1 && /^[.,;:!?]+$/.test(out[out.length - 1])) { out[out.length - 2] += out.pop(); } return out; };
   B.seedForms = (id, idx, row, jp) => {
     const [sent, ansS, wrS, why0, hint, vi, ordOK] = row; const why = why0 || '';
